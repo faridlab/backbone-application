@@ -127,18 +127,15 @@ Both files are validated by [`scripts/preflight-prod.sh`](scripts/preflight-prod
 ## Key files to read before editing
 
 - [`src/main.rs`](src/main.rs) — bootstrap sequence; know what runs in what order.
-- [`Cargo.toml`](Cargo.toml) — which framework crates and modules are composed (the skeleton ships with all 16 `backbone-*` crates and a `[patch]` block for local development).
+- [`Cargo.toml`](Cargo.toml) — which framework crates and modules are composed (never commit a `[patch]` block: CI's pin probe rejects it).
 - [`config/application.yml`](config/application.yml) — shape of config; env overlays in `application-dev.yml` / `application-prod.yml`.
 - [`metaphor.codegen.yaml`](metaphor.codegen.yaml) — what the schema generator must NOT touch.
 - Each imported module's `CLAUDE.md` — its rules apply to features it owns.
 
 ## Deeper knowledge (load on demand)
 
-- Skill: `backbone-cli-master` — Backbone CLI surface + workflows.
-- Skill: `modules-orchestrator` — composing modules into a service.
-- Skill: `framework-architect` — framework crate layering.
 - Skill: `api-and-interface-design` — REST/gRPC/GraphQL surface shape.
-- Skill: `security-and-hardening` — authz, input validation, secret handling.
+- Agent: `security-auditor` (or the built-in `/security-review`) — authz, input validation, secret handling.
 
 ## Regen safety
 
