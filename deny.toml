@@ -1,0 +1,94 @@
+# Dependency policy, checked by `cargo deny check` (the NS10 / NS12 gate; scripts/rust-gate.py in
+# backbone-framework counts its errors when this file exists).
+#
+# An advisory that cannot be fixed from this repository sits in [advisories] ignore with the
+# crate that pulls it in and the reason: a fix that exists upstream is taken by a version bump
+# (`cargo update -p <crate>`), never ignored here. Every entry is re-checked when dependencies
+# are bumped, and an entry whose advisory no longer matches Cargo.lock is removed.
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+# Unmaintained crates fail the check like vulnerabilities do, in direct and transitive
+# dependencies alike, so each one needs a recorded decision below.
+unmaintained = "all"
+# A yanked version was withdrawn by its author, usually for a defect: refresh the lock.
+yanked = "deny"
+ignore = [
+    { id = "RUSTSEC-2024-0370", reason = "proc-macro-error 1.0.4 is unmaintained and the notice names no patched version. Pulled in via backbone-accounting 0.11.0 > validator 0.16.1 > validator_derive 0.16.0 > proc-macro-error 1.0.4; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2024-0384", reason = "instant 0.1.13 is unmaintained and the notice names no patched version. Pulled in via backbone-queue 3.2.0 > lapin 2.5.5 > ... > instant 0.1.13; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2024-0421", reason = "idna 0.4.0 and 0.5.0: `idna` accepts Punycode labels that do not produce any non-ASCII when decoded; fixed in >= 1.0.0. Pulled in via validator 0.18.1 > idna 0.5.0; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2024-0436", reason = "paste 1.0.15 is unmaintained and the notice names no patched version. Pulled in via backbone-bucket 0.12.0 > image 0.24.9 > ... > paste 1.0.15; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2024-0437", reason = "protobuf 2.28.0: Crash due to uncontrolled recursion in protobuf crate; fixed in >= 3.7.2. Pulled in via backbone-observability 3.2.0 > prometheus 0.13.4 > protobuf 2.28.0; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2024-0449", reason = "unsafe-libyaml 0.2.11 is unmaintained and the notice names no patched version. Pulled in via backbone-accounting 0.11.0 > serde_yaml 0.9.34+deprecated > unsafe-libyaml 0.2.11; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2025-0134", reason = "rustls-pemfile 1.0.4 and 2.2.0 is unmaintained and the notice names no patched version. Pulled in via backbone-search 3.2.0 > algoliasearch 0.1.7 > reqwest 0.11.27 > rustls-pemfile 1.0.4; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0051", reason = "tokio-threadpool 0.1.18 is unmaintained and the notice names no patched version. Pulled in via backbone-storage 3.2.0 > tokio-fs 0.1.7 > tokio-threadpool 0.1.18; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0058", reason = "tokio-io 0.1.13 is unmaintained and the notice names no patched version. Pulled in via backbone-storage 3.2.0 > tokio-fs 0.1.7 > tokio-io 0.1.13; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0061", reason = "tokio-fs 0.1.7 is unmaintained and the notice names no patched version. Pulled in via backbone-storage 3.2.0 > tokio-fs 0.1.7; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0063", reason = "tokio-executor 0.1.10 is unmaintained and the notice names no patched version. Pulled in via backbone-storage 3.2.0 > tokio-fs 0.1.7 > tokio-threadpool 0.1.18 > tokio-executor 0.1.10; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0098", reason = "rustls-webpki 0.101.7: Name constraints for URI names were incorrectly accepted; fixed in >= 0.103.12, < 0.104.0-alpha.1, >= 0.104.0-alpha.6. Pulled in via backbone-bucket 0.12.0 > aws-config 1.12.0 > ... > rustls-webpki 0.101.7; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0099", reason = "rustls-webpki 0.101.7: Name constraints were accepted for certificates asserting a wildcard name; fixed in >= 0.103.12, < 0.104.0-alpha.1, >= 0.104.0-alpha.6. Pulled in via backbone-bucket 0.12.0 > aws-config 1.12.0 > ... > rustls-webpki 0.101.7; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0104", reason = "rustls-webpki 0.101.7: Reachable panic in certificate revocation list parsing; fixed in >= 0.103.13, < 0.104.0-alpha.1, >= 0.104.0-alpha.7. Pulled in via backbone-bucket 0.12.0 > aws-config 1.12.0 > ... > rustls-webpki 0.101.7; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0192", reason = "ttf-parser 0.25.1 is unmaintained and the notice names no patched version. Pulled in via backbone-storage 3.2.0 > imageproc 0.25.1 > ... > ttf-parser 0.25.1; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0258", reason = "h2 0.3.27: h2 unbounded empty DATA frames; fixed in >= 0.4.16. Pulled in via backbone-bucket 0.12.0 > aws-config 1.12.0 > ... > h2 0.3.27; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0344", reason = "ruzstd 0.7.3: Decompression bomb in `ruzstd`: a tiny input can exhaust memory (OOM); fixed in >= 0.9.1. Pulled in via backbone-storage 3.2.0 > object 0.36.7 > ruzstd 0.7.3; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0346", reason = "rustls 0.21.12: `Debug` impls for client session values expose TLS secrets; fixed in >= 0.23.46. Pulled in via backbone-bucket 0.12.0 > aws-config 1.12.0 > ... > rustls 0.21.12; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0349", reason = "rustls 0.21.12: Unauthenticated ServerHello can downgrade later connections to classical key exchange; fixed in >= 0.23.46. Pulled in via backbone-bucket 0.12.0 > aws-config 1.12.0 > ... > rustls 0.21.12; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0367", reason = "zip 2.6.1: Insecure Preservation of SUID/SGID Bits during ZIP Extraction Leading to Potential Privilege Escalation; fixed in >= 9.0.0. Pulled in via backbone-storage 3.2.0 > zip 2.6.1; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0368", reason = "zip 2.6.1: zip: `ZipArchive::extract` creates symbolic links whose attacker-controlled targets are outside the destination directory; fixed in >= 9.0.0. Pulled in via backbone-storage 3.2.0 > zip 2.6.1; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0369", reason = "zip 2.6.1: ZipStreamReader::extract() and ZipArchive::extract() apply Unix permissions through symlinks without confining the target; fixed in >= 9.0.0. Pulled in via backbone-storage 3.2.0 > zip 2.6.1; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0382", reason = "rustls-webpki 0.101.7: Certificate verification may accept distrusted intermediates; fixed in >= 0.103.16, < 0.104.0-alpha.1, >= 0.104.0-alpha.8. Pulled in via backbone-bucket 0.12.0 > aws-config 1.12.0 > ... > rustls-webpki 0.101.7; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5.5: Multiple timing variability issues in operations intended to be constant-time; fixed in >= 0.7.6. Pulled in via backbone-bucket 0.12.0 > aws-config 1.12.0 > ... > crypto-bigint 0.5.5; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0429", reason = "zip 2.6.1: zip: `ZipArchive::extract` aborts the process on a symlink entry with a large declared size; fixed in >= 9.0.0. Pulled in via backbone-storage 3.2.0 > zip 2.6.1; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0441", reason = "pin-utils 0.1.1 is unmaintained and the notice names no patched version. Pulled in via backbone-bucket 0.12.0 > aws-config 1.12.0 > aws-smithy-http 0.64.1 > pin-utils 0.1.1; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0543", reason = "chrono 0.4.45 is unmaintained and the notice names no patched version. Pulled in via backbone-search 3.2.0 > algoliasearch 0.1.7 > chrono 0.4.45; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0545", reason = "zip 2.6.1: AES entries returned without checking their authentication code when the data ends early or is empty; fixed in >= 9.0.0. Pulled in via backbone-storage 3.2.0 > zip 2.6.1; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0548", reason = "zip 2.6.1: `ZipStreamReader` extracts entries under local-header names that can differ from the central directory; fixed in >= 9.0.5. Pulled in via backbone-storage 3.2.0 > zip 2.6.1; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz 0.8.6 is unmaintained and the notice names no patched version. Pulled in via backbone-jobs 3.2.0 > chrono-tz 0.8.6; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+    { id = "RUSTSEC-2026-0559", reason = "chrono-tz-build 0.2.1 is unmaintained and the notice names no patched version. Pulled in via backbone-jobs 3.2.0 > chrono-tz 0.8.6 > chrono-tz-build 0.2.1; not fixable from this repository without a bump in that dependency. Recorded 2026-12-10." },
+]
+
+[licenses]
+# Permissive licenses, plus MPL-2.0. MPL is file-level copyleft: it binds only changes to the
+# MPL-covered files themselves, which this project never makes, and places nothing on the code
+# that links them (colored, ascii_utils, fast_chemail). Anything else (GPL, AGPL, SSPL, BUSL, or
+# a crate with no license) fails the check and needs a deliberate decision recorded here.
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "Unicode-3.0",
+    "CC0-1.0",
+    # LLVM's permissive license, alongside MIT OR Apache-2.0 (libfuzzer-sys).
+    "NCSA",
+    # A permissive data license on Mozilla's CA bundle (webpki-roots).
+    "CDLA-Permissive-2.0",
+    "MPL-2.0",
+]
+confidence-threshold = 0.9
+
+# This service is not published and carries no license field: its own license is a product
+# decision, not a dependency one.
+[licenses.private]
+ignore = true
+
+[bans]
+# Two versions of one crate are common while the backbone crates and this repository move at
+# different speeds: warn, and read the report in the deny output, do not fail on it.
+multiple-versions = "warn"
+# A "*" version requirement accepts any release, including a breaking or hijacked one.
+wildcards = "deny"
+highlight = "all"
+
+# crates.io only. The backbone crates are published there and pinned by Cargo.lock.
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
